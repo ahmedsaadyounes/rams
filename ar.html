@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!--
+  Ramses Magazine AR page
+
+  This page showcases a simple augmented reality (AR) demo using
+  Google's <model-viewer> component. Readers can rotate and zoom a
+  3D model directly within the browser; on supported devices they
+  can even place the model into their environment. Including such
+  interactive elements in digital magazines helps boost reader
+  engagement and retention【385901370344791†L119-L128】. For the
+  purposes of this demo we embed a sample 3D model from
+  modelviewer.dev, but you can replace it with your own GLB file.
+-->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="arTitle">تجربة الواقع المعزز</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Font Awesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-uGZTazTu1L0+Sb4FwES9E41BxY5GHpsJk9n2y1/H/azGqSwEo5KFq00gyVJQWb0hYn0gqJuhdCLw9f05DqWqHg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Import model-viewer for 3D/AR -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.2.0/model-viewer.min.js"></script>
+  <!-- PWA manifest -->
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1 class="logo">مجلة رمسيس</h1>
+      <nav>
+        <ul>
+          <li><a data-i18n="home" href="index.html#home">الرئيسية</a></li>
+          <li class="dropdown">
+            <a data-i18n="categoriesNav" href="index.html#categories">الأقسام</a>
+            <ul class="dropdown-menu" id="categories-menu"></ul>
+          </li>
+          <li><a data-i18n="articlesNav" href="index.html#articles">المقالات</a></li>
+          <li><a data-i18n="aboutNav" href="index.html#about">عن المجلة</a></li>
+          <li><a data-i18n="contactNav" href="index.html#contact">اتصل بنا</a></li>
+          <li><a data-i18n="dashboardNav" href="dashboard.html">لوحة التحكم</a></li>
+          <li><a data-i18n="bookmarksNav" href="bookmarks.html">المفضلة</a></li>
+          <li><a data-i18n="leaderboardNav" href="leaderboard.html">النقاط</a></li>
+          <li><a data-i18n="pollTitle" href="poll.html">استطلاع</a></li>
+          <li><a data-i18n="arNav" href="ar.html">الواقع المعزز</a></li>
+        </ul>
+      </nav>
+      <div class="controls">
+        <form id="search-form" class="search-bar" role="search" style="display:flex; align-items:center;">
+          <input type="text" id="search-input" placeholder="" />
+          <button type="submit"><i class="fa fa-search"></i></button>
+        </form>
+        <select id="language-select">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+        </select>
+        <button id="theme-toggle" class="theme-toggle"><i class="fa fa-moon"></i></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="ar-experience" style="padding: 60px 0; text-align:center;">
+      <div class="container">
+        <h2 data-i18n="arTitle">تجربة الواقع المعزز</h2>
+        <p style="margin-bottom:20px;" data-i18n="aboutARText">يمكنك التفاعل مع النموذج ثلاثي الأبعاد التالي، تدويره وتكبيره، وحتى وضعه في بيئتك من خلال خاصية الواقع المعزز على الأجهزة المدعومة.</p>
+        <!-- 3D model viewer. Replace src with your own GLB file for a custom model -->
+        <model-viewer src="https://modelviewer.dev/shared-assets/models/NeilArmstrong.glb" alt="Neil Armstrong's space suit" ar ar-modes="webxr scene-viewer quick-look" camera-controls auto-rotate poster="https://modelviewer.dev/shared-assets/models/NeilArmstrong.webp" environment-image="https://modelviewer.dev/shared-assets/environments/moon_1k.hdr" style="width: 100%; max-width: 600px; height: 400px; margin: 0 auto;"></model-viewer>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p data-i18n="footerText">مجلة رمسيس. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

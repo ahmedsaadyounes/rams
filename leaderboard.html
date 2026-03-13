@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!--
+  Leaderboard / Points page for Ramses Magazine
+  Shows the user’s points and simple achievements.
+-->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="leaderboardTitle">تصنيف النقاط</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-uGZTazTu1L0+Sb4FwES9E41BxY5GHpsJk9n2y1/H/azGqSwEo5KFq00gyVJQWb0hYn0gqJuhdCLw9f05DqWqHg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1 class="logo">مجلة رمسيس</h1>
+      <nav>
+        <ul>
+          <li><a data-i18n="home" href="index.html#home">الرئيسية</a></li>
+          <li class="dropdown">
+            <a data-i18n="categoriesNav" href="#">الأقسام</a>
+            <ul class="dropdown-menu" id="categories-menu"></ul>
+          </li>
+          <li><a data-i18n="articlesNav" href="index.html#articles">المقالات</a></li>
+          <li><a data-i18n="aboutNav" href="index.html#about">عن المجلة</a></li>
+          <li><a data-i18n="contactNav" href="index.html#contact">اتصل بنا</a></li>
+          <li><a data-i18n="dashboardNav" href="dashboard.html">لوحة التحكم</a></li>
+          <li><a data-i18n="bookmarksNav" href="bookmarks.html">المفضلة</a></li>
+          <li><a data-i18n="leaderboardNav" href="leaderboard.html">النقاط</a></li>
+          <li><a data-i18n="pollTitle" href="poll.html">استطلاع</a></li>
+          <li><a data-i18n="arNav" href="ar.html">الواقع المعزز</a></li>
+        </ul>
+      </nav>
+      <div class="controls">
+        <form id="search-form" class="search-bar" role="search">
+          <input type="text" id="search-input" placeholder="" />
+          <button type="submit"><i class="fa fa-search"></i></button>
+        </form>
+        <select id="language-select" aria-label="اختيار اللغة">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+        </select>
+        <button id="theme-toggle" aria-label="تبديل الوضع">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 data-i18n="leaderboardTitle">تصنيف النقاط</h2>
+    <div id="leaderboard-container" class="leaderboard-section">
+      <!-- Points and achievements will be injected here by script.js -->
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 <span data-i18n="footerText">مجلة رمسيس. جميع الحقوق محفوظة.</span></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
